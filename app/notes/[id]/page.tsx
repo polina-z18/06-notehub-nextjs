@@ -1,12 +1,12 @@
 import { isAxiosError } from "axios";
-import css from "../NoteDetails.module.css";
+import css from "./NoteDetails.module.css";
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
-import NoteDetailsClient from "../NoteDetails.client";
+import NoteDetailsClient from "./NoteDetails.client";
 
 interface NoteDetailsProps {
   params: Promise<{ id: string }>;
