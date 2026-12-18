@@ -7,10 +7,16 @@ export interface FetchNotesResponse {
 }
 
 const api = axios.create({
-  baseURL: typeof window === "undefined" ? "https://notehub-public.goit.study/api" : "/api",
-  headers: typeof window === "undefined" ? {
-    Authorization: `Bearer ${process.env.NOTEHUB_TOKEN}`,
-  } : {},
+  baseURL:
+    typeof window === "undefined"
+      ? "https://notehub-public.goit.study/api"
+      : "/api",
+  headers:
+    typeof window === "undefined"
+      ? {
+          Authorization: `Bearer ${process.env.NOTEHUB_TOKEN}`,
+        }
+      : {},
 });
 
 export async function fetchNotes(

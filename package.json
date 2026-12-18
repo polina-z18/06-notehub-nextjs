@@ -1,1 +1,30 @@
-{"name":"06-notehub-nextjs","private":true,"scripts":{"dev":"next dev","build":"next build --webpack","start":"next start","lint":"eslint ."},"dependencies":{"next":"latest","react":"latest","react-dom":"latest","axios":"latest","@tanstack/react-query":"^5","formik":"^2","yup":"^1","react-paginate":"^8","use-debounce":"latest"},"devDependencies":{"eslint":"^9","eslint-config-next":"latest","typescript":"^5","@types/node":"^24","@types/react":"^19","@types/react-dom":"^19","prettier":"^3"}}
+{
+  "name": "06-notehub-nextjs",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "axios": "latest",
+    "@tanstack/react-query": "^5",
+    "formik": "^2",
+    "yup": "^1",
+    "react-paginate": "^8",
+    "use-debounce": "latest"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "latest",
+    "typescript": "^5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3"
+  }
+}

@@ -11,7 +11,10 @@ async function handle(request: NextRequest, context: Context) {
   if ((method === "POST" && id.length) || (method === "DELETE" && !id.length)) {
     return new Response(null, { status: 405 });
   }
-  if (method !== "GET" && request.headers.get("sec-fetch-site") === "cross-site") {
+  if (
+    method !== "GET" &&
+    request.headers.get("sec-fetch-site") === "cross-site"
+  ) {
     return new Response(null, { status: 403 });
   }
   const token = process.env.NOTEHUB_TOKEN;
@@ -31,7 +34,10 @@ async function handle(request: NextRequest, context: Context) {
   });
   return new Response(response.ok ? response.body : null, {
     status: response.status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    },
   });
 }
 
