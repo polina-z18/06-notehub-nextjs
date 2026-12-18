@@ -1,8 +1,8 @@
 import "server-only";
 import axios from "axios";
 import type { CreateNotePayload, Note, FetchNotesResponse } from "@/types/note";
-const token =
-  process.env.NEXT_PUBLIC_NOTEHUB_TOKEN || process.env.NOTEHUB_TOKEN;
+
+const token = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 const api = axios.create({
   baseURL: "https://notehub-public.goit.study/api",
   maxRedirects: 0,
