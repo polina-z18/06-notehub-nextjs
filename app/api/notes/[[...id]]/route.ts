@@ -1,3 +1,5 @@
+import { isAxiosError } from "axios";
+import { fetchNotes, fetchNoteById, createNote, deleteNote } from "@/lib/api";
 import { NextRequest } from "next/server";
 
 type Context = { params: Promise<{ id?: string[] }> };
@@ -17,28 +19,39 @@ async function handle(request: NextRequest, context: Context) {
   ) {
     return new Response(null, { status: 403 });
   }
-  const token = process.env.NOTEHUB_TOKEN;
-  if (!token) return new Response(null, { status: 503 });
-  const url = new URL("https://notehub-public.goit.study/api/notes");
-  if (id.length) url.pathname += "/" + id[0];
-  if (!id.length && method === "GET") url.search = nextUrl.search;
-  const response = await fetch(url, {
-    method,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: method === "POST" ? await request.text() : undefined,
-    cache: "no-store",
-    redirect: "error",
-  });
-  return new Response(response.ok ? response.body : null, {
-    status: response.status,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-    },
-  });
+  try {
+    const headers = { "Cache-Control": "no-store" };
+    if (method === "POST") {
+      const body = await request.json();
+      return Response.json(await createNote(body), { status: 201, headers });
+    }
+    if (method === "DELETE")
+      return Response.json(await deleteNote(id[0]), { headers });
+    if (id.length)
+      return Response.json(await fetchNoteById(id[0]), { headers });
+    const params = nextUrl.searchParams;
+    const page = Number(params.get("page") ?? 1);
+    const perPage = Number(params.get("perPage") ?? 12);
+    if (
+      !Number.isSafeInteger(page) ||
+      page < 1 ||
+      !Number.isSafeInteger(perPage) ||
+      perPage < 1
+    )
+      return new Response(null, { status: 400 });
+    return Response.json(
+      await fetchNotes(params.get("search") ?? "", page, perPage),
+      { headers }
+    );
+  } catch (error) {
+    const status = isAxiosError(error)
+      ? error.response?.status
+      : error instanceof SyntaxError
+        ? 400
+        : undefined;
+    return new Response(null, {
+      status: status && status >= 400 ? status : 502,
+    });
+  }
 }
-
 export { handle as GET, handle as POST, handle as DELETE };

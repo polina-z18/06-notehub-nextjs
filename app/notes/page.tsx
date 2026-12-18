@@ -8,7 +8,7 @@ import NotesClient from "./Notes.client";
 
 export const dynamic = "force-dynamic";
 
-export default async function NotesPage() {
+export default async function Notes() {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({

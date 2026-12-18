@@ -1,24 +1,13 @@
+import "server-only";
 import axios from "axios";
-import type { CreateNotePayload, Note } from "@/types/note";
-
-export interface FetchNotesResponse {
-  notes: Note[];
-  totalPages: number;
-}
-
+import type { CreateNotePayload, Note, FetchNotesResponse } from "@/types/note";
+const token =
+  process.env.NEXT_PUBLIC_NOTEHUB_TOKEN || process.env.NOTEHUB_TOKEN;
 const api = axios.create({
-  baseURL:
-    typeof window === "undefined"
-      ? "https://notehub-public.goit.study/api"
-      : "/api",
-  headers:
-    typeof window === "undefined"
-      ? {
-          Authorization: `Bearer ${process.env.NOTEHUB_TOKEN}`,
-        }
-      : {},
+  baseURL: "https://notehub-public.goit.study/api",
+  maxRedirects: 0,
+  headers: { Authorization: "Bearer " + token },
 });
-
 export async function fetchNotes(
   search = "",
   page = 1,
@@ -35,6 +24,7 @@ export async function fetchNotes(
 }
 
 export async function fetchNoteById(id: string): Promise<Note> {
+  if (!/^[\w-]+$/.test(id)) throw new Error("Invalid note id");
   const response = await api.get<Note>(`/notes/${id}`);
   return response.data;
 }

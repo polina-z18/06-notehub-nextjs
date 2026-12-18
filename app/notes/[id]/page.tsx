@@ -1,3 +1,5 @@
+import { isAxiosError } from "axios";
+import css from "../NoteDetails.module.css";
 import {
   dehydrate,
   HydrationBoundary,
@@ -19,9 +21,14 @@ export default async function NoteDetails({ params }: NoteDetailsProps) {
     queryFn: () => fetchNoteById(id),
   });
 
+  const error = queryClient.getQueryState(["note", id])?.error;
+  if (error && !(isAxiosError(error) && error.response?.status === 404))
+    throw new Error("Unable to load note");
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NoteDetailsClient />
+      <main className={css.main}>
+        <NoteDetailsClient />
+      </main>
     </HydrationBoundary>
   );
 }

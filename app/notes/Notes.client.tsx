@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebounce } from "use-debounce";
-import { fetchNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/client";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Pagination from "@/components/Pagination/Pagination";
 import NoteList from "@/components/NoteList/NoteList";
@@ -22,6 +22,8 @@ export default function NotesClient() {
     queryKey: ["notes", debouncedSearch, page],
     queryFn: () => fetchNotes(debouncedSearch, page),
     placeholderData: keepPreviousData,
+    staleTime: 30000,
+    retry: 1,
   });
 
   if (isError && error) {
@@ -37,7 +39,7 @@ export default function NotesClient() {
   const totalPages = data?.totalPages ?? 0;
 
   return (
-    <div className={css.app}>
+    <main className={css.app}>
       <header className={css.toolbar}>
         <SearchBox value={search} onChange={handleSearchChange} />
         {totalPages > 1 && (
@@ -58,6 +60,7 @@ export default function NotesClient() {
 
       {isLoading && <p>Loading, please wait...</p>}
 
+      {!isLoading && !notes.length && <p>No notes found.</p>}
       {notes.length > 0 && <NoteList notes={notes} />}
 
       {isModalOpen && (
@@ -65,6 +68,6 @@ export default function NotesClient() {
           <NoteForm onClose={() => setIsModalOpen(false)} />
         </Modal>
       )}
-    </div>
+    </main>
   );
 }

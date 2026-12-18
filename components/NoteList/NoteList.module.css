@@ -27,14 +27,31 @@
 }
 
 .content {
+  margin: 0;
+  flex-grow: 1;
   font-size: 14px;
   color: #495057;
-  margin: 0 0 12px 0;
-  flex-grow: 1;
+  margin-bottom: 12px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.button {
+  align-self: flex-end;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #fff;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #bb2d3b;
 }
 
 .footer {
@@ -42,7 +59,6 @@
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
-  gap: 8px;
 }
 
 .tag {
@@ -60,31 +76,19 @@
 }
 
 .link {
+  align-self: flex-end;
   padding: 6px 12px;
   font-size: 14px;
   color: #fff;
-  background-color: #0d6efd;
+  background-color: #0d6efd; /* синій колір */
+  border: none;
   border-radius: 4px;
+  cursor: pointer;
   text-decoration: none;
-  margin-left: auto;
+  display: inline-block;
   transition: background-color 0.2s ease;
 }
 
 .link:hover {
   background-color: #0b5ed7;
-}
-
-.button {
-  padding: 6px 12px;
-  font-size: 14px;
-  color: #fff;
-  background-color: #dc3545;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.button:hover {
-  background-color: #bb2d3b;
 }

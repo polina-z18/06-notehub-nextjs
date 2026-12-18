@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
-import { createNote } from "@/lib/api";
+import { createNote } from "@/lib/api/client";
 import type { CreateNotePayload, NoteTag } from "@/types/note";
 import css from "./NoteForm.module.css";
 
@@ -31,7 +31,7 @@ const initialValues: CreateNotePayload = {
 export default function NoteForm({ onClose }: NoteFormProps) {
   const queryClient = useQueryClient();
 
-  const { mutate, isPending } = useMutation({
+  const { mutate, isPending, isError } = useMutation({
     mutationFn: createNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
@@ -76,6 +76,11 @@ export default function NoteForm({ onClose }: NoteFormProps) {
           <ErrorMessage name="tag" component="span" className={css.error} />
         </div>
 
+        {isError && (
+          <p role="alert" className={css.error}>
+            Could not create note. Please try again.
+          </p>
+        )}
         <div className={css.actions}>
           <button type="button" className={css.cancelButton} onClick={onClose}>
             Cancel

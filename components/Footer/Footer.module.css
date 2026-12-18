@@ -1,3 +1,5 @@
+/* components/Footer.module.css */
+
 .footer {
   padding: 20px;
   background-color: #f0f0f0;
@@ -7,26 +9,26 @@
   border-top: 1px solid #ddd;
 }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
 .wrap {
   display: flex;
   justify-content: center;
   gap: 20px;
-  flex-wrap: wrap;
 }
 
 .footer a {
-  color: #0d6efd;
-  text-decoration: none;
+  color: #226ec5;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .footer a:hover {
   text-decoration: underline;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wrap {
+  flex-wrap: wrap;
 }

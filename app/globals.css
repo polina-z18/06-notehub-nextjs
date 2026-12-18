@@ -8,3 +8,8 @@ body {
   margin: 0;
   background-color: #f8f9fa;
 }
+main {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
