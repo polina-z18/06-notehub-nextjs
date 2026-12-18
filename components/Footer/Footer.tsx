@@ -7,11 +7,12 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} NoteHub. All rights reserved.</p>
         <div className={css.wrap}>
           <p>
-            Developer: <a href="https://github.com/polina-z18">Polina</a>
+            Developer:{" "}
+            <a href="https://github.com/polina-z18">Polina Zhuravlova</a>
           </p>
           <p>
             Contact us:{" "}
-            <a href="mailto:student@notehub.app">student@notehub.app</a>
+            <a href="mailto:polina19uzh@gmail.com">polina19uzh@gmail.com</a>
           </p>
         </div>
       </div>
